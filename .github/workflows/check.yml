@@ -21,10 +21,10 @@ jobs:
           CHAT_ID: ${{ secrets.CHAT_ID }}
         run: python checker.py
       - run: |
-          if [ -f notified.txt ]; then
+          if [ -f card_notified.txt ] || [ -f tickets_notified.txt ]; then
             git config --local user.email "action@github.com"
             git config --local user.name "GitHub Action"
-            git add notified.txt
-            git commit -m "sent"
+            git add -A
+            git commit -m "update state" || true
             git push
           fi
